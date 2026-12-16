@@ -62,11 +62,9 @@ namespace KTs.Practice.Scripts
         {
             gameObject.SetActive(false);
         }
-#if UNITY_EDITOR
         public void OnPointerClick(PointerEventData eventData)
         {
             Attack();
         }
-#endif
     }
 }

@@ -1,7 +1,9 @@
 using System;
 using System.Collections.Generic;
 using Unity.VisualScripting;
+#if UNITY_EDITOR
 using UnityEditor;
+#endif
 using UnityEngine;
 using UnityEngine.UIElements;
 using Object = UnityEngine.Object;
@@ -127,10 +129,9 @@ public class SceneAnnotationEditor : Editor
         }
     }
 
-    [Obsolete]
     private static List<SceneAnnotation> GetSceneAnnotations()
     {
-        var annotationList = new List<SceneAnnotation>(FindObjectsByType<SceneAnnotation>(FindObjectsSortMode.None));
+        var annotationList = new List<SceneAnnotation>(FindObjectsByType<SceneAnnotation>());
         annotationList.Sort();
         return annotationList;
     }
@@ -140,7 +141,6 @@ public class SceneAnnotationEditor : Editor
     ///     move the camera to match its orientation
     /// </summary>
     /// <param name="delta">1 for next annotation, -1 for the previous one</param>
-    [Obsolete]
     private void GoToAnnotation(int delta)
     {
         var self = (SceneAnnotation) target;
@@ -169,7 +169,6 @@ public class SceneAnnotationEditor : Editor
         view.AlignViewToObject(target.transform);
     }
 
-    [Obsolete]
     static SceneAnnotationEditor()
     {
         if (!isLoaded)
@@ -180,7 +179,6 @@ public class SceneAnnotationEditor : Editor
         
     }
 
-    [Obsolete]
     static void AutoSelectFirstItem()
     {
         var annotationList = GetSceneAnnotations();

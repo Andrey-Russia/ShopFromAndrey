@@ -25,10 +25,22 @@ namespace KTs.Practice.Scripts
         {
             if (!_pool.TryGetValue(config.Prefab, out var pool))
             {
-                pool = _pool[config.Prefab] = new ObjectPool<Hitbox>(() => Object.Instantiate(config.Prefab),
-                    o => o.gameObject.SetActive(true),
-                    o => o.gameObject.SetActive(false));
-            }
+                pool = _pool[config.Prefab] = new ObjectPool<Hitbox>(
+     createFunc: () => Object.Instantiate(config.Prefab),
+
+     actionOnGet: o => o.gameObject.SetActive(true),
+
+     actionOnRelease: o =>
+     {
+         o.gameObject.SetActive(false);
+         o.ResetState();
+     },
+
+     actionOnDestroy: o =>
+     {
+         if (o != null)
+             Object.Destroy(o.gameObject);
+     });}
 
             var hitbox = pool.Get();
             hitbox.transform.SetPositionAndRotation(position, rotation);
@@ -57,22 +69,30 @@ namespace KTs.Practice.Scripts
         public Action<Collider> onHit;
         public Action<Collider> onExit;
 
+        public void ResetState()
+        {
+            _hits.Clear();
+            Ignore = null;
+            onHit = null;
+            onExit = null;
+        }
+
         private void OnTriggerEnter(Collider other)
         {
-            if (!Ignore.Contains(other))
-            {
-                _hits.Add(other);
-                onHit?.Invoke(other);
-            }
+            if (Ignore != null && Ignore.Contains(other))
+                return;
+
+            _hits.Add(other);
+            onHit?.Invoke(other);
         }
 
         private void OnTriggerExit(Collider other)
         {
-            if (!Ignore.Contains(other))
-            {
-                _hits.Remove(other);
-                onExit?.Invoke(other);
-            }
+            if (Ignore != null && Ignore.Contains(other))
+                return;
+
+            _hits.Remove(other);
+            onExit?.Invoke(other);
         }
     }
 }

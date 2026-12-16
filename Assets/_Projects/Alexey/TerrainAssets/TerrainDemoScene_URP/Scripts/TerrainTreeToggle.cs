@@ -5,7 +5,7 @@ public class TerrainTreeToggle : MonoBehaviour
     [System.Obsolete]
     private void OnEnable()
     {
-        var terrains = FindObjectsByType<Terrain>(FindObjectsInactive.Include, FindObjectsSortMode.None);
+        var terrains = FindObjectsByType<Terrain>(FindObjectsInactive.Include);
         foreach (Terrain terrain in terrains)
         {
             terrain.drawTreesAndFoliage = false;
@@ -17,7 +17,7 @@ public class TerrainTreeToggle : MonoBehaviour
     [System.Obsolete]
     private void OnDisable()
     {
-        var terrains = FindObjectsByType<Terrain>(FindObjectsInactive.Include, FindObjectsSortMode.None);
+        var terrains = FindObjectsByType<Terrain>(FindObjectsInactive.Include);
         foreach (Terrain terrain in terrains)
         {
             terrain.drawTreesAndFoliage = true;

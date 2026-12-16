@@ -40,11 +40,19 @@ public class WindRunnerMovement : MonoBehaviour
         controls.Player.Sprint.canceled += context => isSprinting = false;
 
         controls.Player.Jump.performed += context => jumpPressed = true;
-        controls.Player.Jump.canceled += context => jumpPressed = false;
     }
 
     void OnEnable() => controls.Player.Enable();
-    void OnDisable() => controls.Player.Disable();
+    private void OnDisable()
+    {
+        controls.Player.Disable();
+        jumpPressed = false;
+    }
+
+    private void OnDestroy()
+    {
+        controls.Dispose();
+    }
 
     void FixedUpdate()
     {
@@ -77,9 +85,11 @@ public class WindRunnerMovement : MonoBehaviour
         if (jumpPressed && isGrounded)
         {
             rigidbodyComponent.AddForce(Vector3.up * jumpForce, ForceMode.Impulse);
+
             animator.SetTrigger(JumpHash);
-            jumpPressed = false;
         }
+
+        jumpPressed = false;
     }
 
     void OnDrawGizmosSelected()

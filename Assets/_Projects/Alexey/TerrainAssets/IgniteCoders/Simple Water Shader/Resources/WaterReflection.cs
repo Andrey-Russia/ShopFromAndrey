@@ -68,28 +68,22 @@ public class WaterReflection : MonoBehaviour
 
     private void Validate()
     {
-        if (mainCamera != null)
-        {
-            mainCamTransform = mainCamera.transform;
-            isReady = true;
-        }
-        else
-            isReady = false;
+        isReady =
+            mainCamera != null &&
+            reflectionCamera != null &&
+            reflectionPlane != null;
 
-        if (reflectionCamera != null)
-        {
-            reflectionCamTransform = reflectionCamera.transform;
-            isReady = true;
-        }
-        else
-            isReady = false;
+        if (!isReady)
+            return;
 
-        if (isReady && copyCameraParamerers)
+        mainCamTransform = mainCamera.transform;
+        reflectionCamTransform = reflectionCamera.transform;
+
+        if (copyCameraParamerers)
         {
-            copyCameraParamerers = !copyCameraParamerers;
             reflectionCamera.CopyFrom(mainCamera);
-
             reflectionCamera.targetTexture = outputTexture;
+            copyCameraParamerers = false;
         }
     }
 }

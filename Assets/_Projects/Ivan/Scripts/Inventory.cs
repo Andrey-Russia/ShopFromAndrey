@@ -34,7 +34,7 @@ public class Inventory : IInventory
                 if (!slot.IsEmpty && slot.Item.ID == item.ID && slot.Amount < item.MaxStackSize)
                 {
                     int space = item.MaxStackSize - slot.Amount;
-                    int toAdd = Mathf.Min(space, slot.Amount + remaining);
+                    int toAdd = Mathf.Min(space, remaining);
                     slot.Set(item, slot.Amount +  toAdd);
                     remaining -= toAdd;
                     if (remaining == 0) break;

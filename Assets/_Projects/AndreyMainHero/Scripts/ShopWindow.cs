@@ -21,6 +21,9 @@ namespace StrangeGame.Shop
 
         public void Initialize(IReadOnlyList<ShopItemDefinition> items)
         {
+            if (_isInitialized)
+                return;
+
             foreach (ShopItemDefinition item in items)
             {
                

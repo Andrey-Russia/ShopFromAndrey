@@ -32,7 +32,8 @@ public class InventoryView : MonoBehaviour
 
     public void Initialize(IInventory inventory)
     {
-        _inventory.OnChanged -= Refresh;
+        if (_inventory != null)
+            _inventory.OnChanged -= Refresh;
 
         _inventory = inventory;
         _inventory.OnChanged += Refresh;
@@ -51,7 +52,8 @@ public class InventoryView : MonoBehaviour
 
     private void OnDestroy()
     {
-        _inventory.OnChanged -= Refresh;
+        if (_inventory != null)
+            _inventory.OnChanged -= Refresh;
     }
 
     private void ConfigureGridAndCalculateSlots()

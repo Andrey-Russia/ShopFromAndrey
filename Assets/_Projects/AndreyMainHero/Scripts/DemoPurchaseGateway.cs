@@ -1,7 +1,6 @@
 using System;
 using System.Collections.Generic;
 using UnityEngine;
-using static UnityEditor.Progress;
 
 namespace StrangeGame.Shop
 {
@@ -71,6 +70,9 @@ namespace StrangeGame.Shop
 
         private void EnsureInitialized()
         {
+            if (_isInitialized)
+                return;
+
             foreach (StartingBalance entry in _startingBalances)
             {
                 _balances[entry.ResourceId] = Mathf.Max(0, entry.Amount);
