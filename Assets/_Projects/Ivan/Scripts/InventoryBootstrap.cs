@@ -7,7 +7,7 @@ public class InventoryBootstrap : MonoBehaviour
     [SerializeField] private SOData_ItemDefinition _testItem;
 
     private Inventory _inventory;
-
+    public IInventory Model => _inventory;
     private void Start()
     {
         _inventory = new(_inventoryCapacity);
