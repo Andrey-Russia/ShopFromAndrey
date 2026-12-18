@@ -14,7 +14,7 @@ public class PlayerInteractor : MonoBehaviour
     }
     private void OnInteract(InputAction.CallbackContext context)
     {
-        Ray ray = new Ray(_cameraTransform.position, _cameraTransform.forward);
+        Ray ray = _cameraTransform.GetComponent<Camera>().ScreenPointToRay(Mouse.current.position.ReadValue());
         Debug.DrawRay(ray.origin, ray.direction * _interactDistance, Color.red, 2f);
 
         if (Physics.Raycast(ray, out RaycastHit hit, _interactDistance))

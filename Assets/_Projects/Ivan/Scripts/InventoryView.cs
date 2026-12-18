@@ -2,6 +2,7 @@ using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
+using KTs.Practice.Scripts;
 
 public class InventoryView : MonoBehaviour
 {
@@ -25,6 +26,9 @@ public class InventoryView : MonoBehaviour
     [Header("Drag & Drop")]
     [SerializeField] private Image _dragGhostIcon;
     private UI_InventorySlot _draggedFromSlot;
+
+    [SerializeField] private Unit _player;
+
 
     public int TotalPages => _inventory == null
         ? 1
@@ -137,8 +141,30 @@ public class InventoryView : MonoBehaviour
     // UI_InventorySlot events
     public void OnSlotRightClicked(int globalSlotIndex) // item use or description => for u
     {
-        Debug.Log("Your realisation");
-        //_inventory.TryRemoveAt(globalSlotIndex, 1);
+        var slot = _inventory.Slots[globalSlotIndex];
+
+        if (slot.IsEmpty)
+        {
+            return;
+        }
+
+        int healAmount = 0;
+
+        switch (slot.Item.ID)
+        {
+            case "small_health_potion":
+                healAmount = 25;
+                break;
+
+            case "Big_health_potion":
+                healAmount = 54;
+                break;
+        }
+
+        if (_player.TryHealth(healAmount))
+        {
+            _inventory.TryRemoveAt(globalSlotIndex, 1);
+        }
     }
 
     public void BeginDrag(UI_InventorySlot fromSlot, Vector2 pointerPos)

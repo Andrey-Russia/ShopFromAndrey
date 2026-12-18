@@ -29,8 +29,14 @@ namespace KTs.Practice.Scripts
         [SerializeField] private UnitConfig _unitConfig;
         [SerializeField] private Vector3 _hitboxPosition;
 
+        public int Health => Mathf.Max(0, _unitConfig.Health);
+        public event Action<int> HealthChanged;
+
+        private int _maxHealth;
+
         private void Awake()
         {
+            _maxHealth = _unitConfig.Health;
             _collider.sharedMaterial = new UnitPhysicsMaterial(this);
         }
 
@@ -39,8 +45,25 @@ namespace KTs.Practice.Scripts
             (_unitConfig.Defence, damage) = (Mathf.Max(_unitConfig.Defence - damage, 0), Mathf.Max(damage - _unitConfig.Defence, 0));
             _unitConfig.Health -= damage;
 
+            HealthChanged?.Invoke(Health);
+
             if (_unitConfig.Health <= 0)
+            {
                 Die();
+            }
+        }   
+
+        public bool TryHealth(int amount)
+        {
+            if (Health == 0 || Health >= _maxHealth)
+            {
+                return false;
+            }
+
+            _unitConfig.Health = Mathf.Min(_unitConfig.Health + amount, _maxHealth);
+
+            HealthChanged?.Invoke(Health);
+            return true;
         }
 
         public void Attack()

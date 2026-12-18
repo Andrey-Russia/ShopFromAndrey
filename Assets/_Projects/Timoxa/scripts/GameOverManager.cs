@@ -1,35 +1,44 @@
 ﻿using UnityEngine;
 using UnityEngine.SceneManagement;
+using KTs.Practice.Scripts;
 
 public class GameOverManager : MonoBehaviour
 {
     [Header("GameOver_panel")]
     [SerializeField] private GameObject _gameOverPanel;
 
-    [SerializeField] private int targetSceneIndex;
+    [SerializeField] private Unit _player;
 
-    private static GameOverManager Instance;
 
     void Awake()
     {
-        Instance = this;
-        if (_gameOverPanel != null)
-        {
-            _gameOverPanel.SetActive(false);
-        }
-        
+        _gameOverPanel.SetActive(false);
     }
 
+    private void Start()
+    {
+        _player.HealthChanged += OnHealthChanged;
+    }
+
+    private void OnDestroy()
+    {
+        if (_player != null)
+        {
+            _player.HealthChanged -= OnHealthChanged;
+        }
+    }
+
+    private void OnHealthChanged(int health)
+    {
+        if (health == 0)
+        {
+            TriggerGameOver();
+        }
+    }
     public void TriggerGameOver()
     {
-        if (Instance == null) return;
-
+        _gameOverPanel.SetActive(true);
         Time.timeScale = 0f;
-
-        if (Instance._gameOverPanel != null)
-        {
-            Instance._gameOverPanel.SetActive(true);
-        }
     }
 
     public void RestartGame()
@@ -40,8 +49,7 @@ public class GameOverManager : MonoBehaviour
 
     public void LoadNextScene()
     {
-        SceneManager.LoadScene(targetSceneIndex);
+        Time.timeScale = 1f;
+        SceneManager.LoadScene(0);
     }
-
-
 }

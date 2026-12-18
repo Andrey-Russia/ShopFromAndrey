@@ -14,6 +14,23 @@ public sealed class InventoryPurchaseGateway : MonoBehaviour, IPurchaseGateway
     {
         RefreshGold();   
     }
+
+    private void OnEnable()
+    {
+        Cookie.GetCookie += OnCookieCollected;
+    }
+
+    private void OnDisable()
+    {
+        Cookie.GetCookie -= OnCookieCollected;
+    }
+
+    private void OnCookieCollected()
+    {
+        _gold += 25;
+        RefreshGold();
+    }
+
     public PurchaseResult TryPurchase(ShopItemDefinition item)
     {
         if (_gold < item.Price)
